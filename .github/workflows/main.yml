@@ -13,8 +13,14 @@ jobs:
 
       - name: Unzip project archive
         run: |
-          if [ -f "SITIG-Derma-Android.zip" ]; then
-            unzip -o SITIG-Derma-Android.zip
+          ZIP_FILE=$(ls SITIG-Derma-Android*.zip *.zip 2>/dev/null | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            echo "Mengekstrak $ZIP_FILE..."
+            unzip -o "$ZIP_FILE"
+          else
+            echo "ERROR: File ZIP proyek belum ada di root repositori Sitderma."
+            ls -la
+            exit 1
           fi
 
       - name: Set up JDK 17
